@@ -1,0 +1,4 @@
+import Link from 'next/link';
+import { ArrowUp, Github, Linkedin, Mail } from 'lucide-react';
+import { contactEmail, safeUrl, site } from '@/data/site';
+export function Footer() { return <footer className="footer"><Link className="footer-name" href="/">{site.name.toUpperCase()}<span>.</span></Link><span className="eyebrow">THOUGHTFULLY ENGINEERED, ALWAYS EVOLVING.</span><div className="footer-socials">{contactEmail && <a href={`mailto:${contactEmail}`} aria-label={`Email ${site.name}`}><Mail size={16}/></a>}{safeUrl(site.githubUrl) && <a href={site.githubUrl} target="_blank" rel="noreferrer" aria-label={`${site.name} on GitHub`}><Github size={16}/></a>}{safeUrl(site.linkedinUrl) && <a href={site.linkedinUrl} target="_blank" rel="noreferrer" aria-label={`${site.name} on LinkedIn`}><Linkedin size={16}/></a>}</div><a className="back-top small-link" href="#top">Back to top <ArrowUp size={14}/></a></footer>; }
