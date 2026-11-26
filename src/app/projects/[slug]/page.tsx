@@ -42,30 +42,35 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <main id="main-content" className="case-shell">
-      <Link className="btn-outline" href="/#work" style={{ padding: '8px 14px', fontSize: 12 }}>
+      <Link className="btn-secondary" href="/#work" style={{ padding: '7px 13px', fontSize: 12 }}>
         <ArrowLeft size={14} />
         <span>All Selected Work</span>
       </Link>
 
       <header className="case-hero-card">
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: 12 }}>
-          <span className="eyebrow" style={{ color: 'var(--lime)' }}>
+          <span className="eyebrow" style={{ color: 'var(--indigo)' }}>
             {project.category}
           </span>
-          <span className={`status-badge ${project.status}`}>{project.status}</span>
+          <span className={`status-badge ${project.status === 'live' ? 'live' : ''}`}>
+            {project.status === 'live' ? 'Live Product' : project.status}
+          </span>
         </div>
 
         <h1>{project.title}</h1>
-        <p style={{ fontSize: 17, maxWidth: 820 }}>{project.fullDescription}</p>
+        <p style={{ fontSize: 16, color: '#d4d4d8', marginBottom: 10, fontWeight: 500 }}>
+          {project.tagline}
+        </p>
+        <p style={{ fontSize: 15, maxWidth: 820 }}>{project.fullDescription}</p>
 
         {project.proofMetric && (
-          <div className="proof-pill" style={{ marginTop: 18 }}>
-            <CheckCircle2 size={15} />
+          <div className="proof-line" style={{ marginTop: 16 }}>
+            <CheckCircle2 size={14} />
             <span>{project.proofMetric}</span>
           </div>
         )}
 
-        <div className="tech-chips" style={{ marginTop: 20 }}>
+        <div className="tech-chips" style={{ marginTop: 18 }}>
           {project.technologies.map(tech => (
             <span key={tech} className="tech-chip">
               {tech}
@@ -73,29 +78,27 @@ export default async function ProjectPage({ params }: Props) {
           ))}
         </div>
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 24 }}>
-          {project.githubUrl && (
-            <a className="btn-lime" href={project.githubUrl} target="_blank" rel="noreferrer">
-              <Github size={15} />
-              <span>View GitHub Source</span>
-              <ArrowUpRight size={15} />
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 22 }}>
+          {project.liveDemoUrl && (
+            <a className="btn-live" href={project.liveDemoUrl} target="_blank" rel="noreferrer" style={{ padding: '10px 16px', fontSize: 13 }}>
+              <ExternalLink size={14} />
+              <span>Try Live Product</span>
             </a>
           )}
-          {project.liveDemoUrl && (
-            <a className="btn-outline" href={project.liveDemoUrl} target="_blank" rel="noreferrer">
-              <ExternalLink size={15} />
-              <span>Live Deployment</span>
-              <ArrowUpRight size={15} />
+          {project.githubUrl && (
+            <a className="btn-primary" href={project.githubUrl} target="_blank" rel="noreferrer">
+              <Github size={14} />
+              <span>View GitHub Source</span>
             </a>
           )}
           <a
-            className="btn-outline"
+            className="btn-secondary"
             href={`/api/projects/${project.slug}`}
             target="_blank"
             rel="noreferrer"
           >
             <span>JSON API Contract</span>
-            <ArrowUpRight size={14} />
+            <ArrowUpRight size={13} />
           </a>
         </div>
       </header>
@@ -103,7 +106,7 @@ export default async function ProjectPage({ params }: Props) {
       <div className="case-section-grid">
         {project.problem && (
           <section className="case-card">
-            <span className="eyebrow" style={{ color: 'var(--lime)' }}>
+            <span className="eyebrow" style={{ color: 'var(--indigo)' }}>
               PROBLEM
             </span>
             <h2 style={{ marginTop: 8 }}>Operational Bottleneck</h2>
@@ -113,7 +116,7 @@ export default async function ProjectPage({ params }: Props) {
 
         {project.solution && (
           <section className="case-card">
-            <span className="eyebrow" style={{ color: 'var(--lime)' }}>
+            <span className="eyebrow" style={{ color: 'var(--emerald)' }}>
               DESIGN
             </span>
             <h2 style={{ marginTop: 8 }}>Deterministic Solution</h2>
@@ -123,7 +126,7 @@ export default async function ProjectPage({ params }: Props) {
       </div>
 
       {project.architecture && (
-        <section style={{ marginTop: 24 }}>
+        <section style={{ marginTop: 20 }}>
           <ArchitectureDiagram architecture={project.architecture} />
         </section>
       )}
@@ -143,37 +146,26 @@ export default async function ProjectPage({ params }: Props) {
           ))}
       </div>
 
-      {project.caseStudySections.length > 0 && (
-        <div className="case-section-grid">
-          {project.caseStudySections.map(sec => (
-            <section key={sec.heading} className="case-card">
-              <h2>{sec.heading}</h2>
-              <p>{sec.body}</p>
-            </section>
-          ))}
-        </div>
-      )}
-
       <nav
         aria-label="Case study pagination"
         style={{
-          marginTop: 42,
-          paddingTop: 28,
+          marginTop: 36,
+          paddingTop: 24,
           borderTop: '1px solid var(--line)',
           display: 'flex',
           flexWrap: 'wrap',
           justifyContent: 'space-between',
-          gap: 16,
+          gap: 14,
         }}
       >
-        <Link className="btn-outline" href="/#work">
-          <ArrowLeft size={15} />
+        <Link className="btn-secondary" href="/#work">
+          <ArrowLeft size={14} />
           <span>Back to Portfolio</span>
         </Link>
         {nextProject && nextProject.slug !== project.slug && (
-          <Link className="btn-lime" href={`/projects/${nextProject.slug}`}>
-            <span>Next: {nextProject.title.split('—')[0].trim()}</span>
-            <ArrowUpRight size={15} />
+          <Link className="btn-primary" href={`/projects/${nextProject.slug}`}>
+            <span>Next: {nextProject.title}</span>
+            <ArrowUpRight size={14} />
           </Link>
         )}
       </nav>

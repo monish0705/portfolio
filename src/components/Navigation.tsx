@@ -58,63 +58,63 @@ export function Navigation() {
 
   return (
     <header className="site-nav">
-      <Link className="brand-mark" href="/" aria-label={`${site.name} home`}>
-        <span className="brand-glyph" aria-hidden="true">
-          M
-        </span>
-        <span>
-          MONISH<span className="brand-dot">.</span>MR
-        </span>
-      </Link>
-
-      <nav className="desktop-nav" aria-label="Main navigation">
-        {navLinks.map(link => (
-          <Link key={link.label} href={link.href}>
-            {link.label}
-          </Link>
-        ))}
-      </nav>
-
-      <div className="nav-actions">
-        <Link
-          href="/#backend-lab"
-          className="api-status-pill"
-          title="Backend API live health check"
-        >
-          <span
-            className="status-dot"
-            style={{
-              background: apiOnline === false ? '#ff4d6d' : 'var(--lime)',
-              boxShadow:
-                apiOnline === false
-                  ? '0 0 10px #ff4d6d'
-                  : '0 0 10px var(--lime)',
-            }}
-          />
-          <span>
-            {apiOnline === null
-              ? 'API CHECK'
-              : apiOnline
-                ? 'API LIVE'
-                : 'API OFFLINE'}
+      <div className="nav-inner">
+        <Link className="brand-mark" href="/" aria-label={`${site.name} home`}>
+          <span className="brand-glyph" aria-hidden="true">
+            MR
           </span>
+          <span>{site.name}</span>
         </Link>
 
-        <Link className="btn-lime" href="/#contact">
-          <span>Let’s Talk</span>
-          <ArrowUpRight size={15} />
-        </Link>
+        <nav className="desktop-nav" aria-label="Main navigation">
+          {navLinks.map(link => (
+            <Link key={link.label} href={link.href}>
+              {link.label}
+            </Link>
+          ))}
+        </nav>
 
-        <button
-          ref={buttonRef}
-          className="menu-toggle"
-          aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
-          aria-expanded={open}
-          aria-controls="mobile-drawer"
-          onClick={() => setOpen(prev => !prev)}
-        >
-          {open ? <X size={20} /> : <Menu size={20} />}
-        </button>
+        <div className="nav-actions">
+          <Link
+            href="/#backend-lab"
+            className="api-status-pill"
+            title="Live backend API status"
+          >
+            <span
+              className="status-dot"
+              style={{
+                background: apiOnline === false ? '#f87171' : 'var(--emerald)',
+                boxShadow:
+                  apiOnline === false
+                    ? '0 0 8px rgba(248,113,113,0.5)'
+                    : '0 0 8px rgba(52,211,153,0.55)',
+              }}
+            />
+            <span>
+              {apiOnline === null
+                ? 'API Check'
+                : apiOnline
+                  ? 'API Online'
+                  : 'API Offline'}
+            </span>
+          </Link>
+
+          <Link className="btn-primary" href="/#contact">
+            <span>Get in touch</span>
+            <ArrowUpRight size={14} />
+          </Link>
+
+          <button
+            ref={buttonRef}
+            className="menu-toggle"
+            aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={open}
+            aria-controls="mobile-drawer"
+            onClick={() => setOpen(prev => !prev)}
+          >
+            {open ? <X size={18} /> : <Menu size={18} />}
+          </button>
+        </div>
       </div>
 
       {open && (
@@ -127,7 +127,7 @@ export function Navigation() {
                 onClick={() => setOpen(false)}
               >
                 <span>{link.label}</span>
-                <ArrowUpRight size={20} />
+                <ArrowUpRight size={18} />
               </Link>
             ))}
           </nav>
@@ -135,7 +135,7 @@ export function Navigation() {
             <p className="eyebrow">
               {site.name} · {site.location}
             </p>
-            <p className="eyebrow" style={{ marginTop: 6, color: 'var(--lime)' }}>
+            <p className="eyebrow" style={{ marginTop: 6, color: 'var(--white)' }}>
               {site.email}
             </p>
           </div>

@@ -2,10 +2,10 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { ArrowUpRight, Cpu, Database, Layers3, Network, Wrench } from 'lucide-react';
+import { ArrowUpRight, Code2, Cpu, Database, Layers3, Network } from 'lucide-react';
 import { toolkitGroups } from '@/data/site';
 
-const ICONS = [Network, Layers3, Cpu, Database, Wrench];
+const ICONS = [Code2, Network, Layers3, Cpu, Database];
 
 export function CapabilitiesSection({
   related,
@@ -14,125 +14,119 @@ export function CapabilitiesSection({
 }) {
   const [active, setActive] = useState(0);
   const current = toolkitGroups[active];
-  const ActiveIcon = ICONS[active] ?? Network;
+  const ActiveIcon = ICONS[active] ?? Code2;
 
   return (
     <section id="toolkit" className="page-section" aria-labelledby="toolkit-title">
-      <div className="section-header">
-        <span className="ghost-watermark" aria-hidden="true">
-          TOOLKIT
-        </span>
-        <div className="section-heading-row">
+      <div className="container">
+        <div className="section-head">
           <div>
-            <div className="accent-rule-title">
-              <span className="accent-bar" />
-              <span className="eyebrow">03 / TECHNICAL STACK</span>
-            </div>
+            <span className="eyebrow">03 / TECHNICAL TOOLKIT</span>
             <h2 id="toolkit-title">
-              Full-Stack &amp; Applied AI <em>Toolkit.</em>
+              Languages, backend systems &amp; <em>applied AI.</em>
             </h2>
           </div>
           <p className="section-lead">
-            Exact languages, frameworks, data stores, and verification tools used across shipped repositories.
+            Tools and engineering stacks actively used across shipped repositories and production deployments.
           </p>
         </div>
-      </div>
 
-      <div className="toolkit-layout">
-        <div
-          className="toolkit-tabs"
-          role="tablist"
-          aria-label="Engineering toolkit categories"
-          aria-orientation="vertical"
-        >
-          {toolkitGroups.map((group, index) => (
-            <button
-              key={group.id}
-              id={`toolkit-tab-${index}`}
-              role="tab"
-              aria-selected={active === index}
-              aria-controls="toolkit-panel"
-              tabIndex={active === index ? 0 : -1}
-              className={`toolkit-tab ${active === index ? 'is-active' : ''}`}
-              onClick={() => setActive(index)}
-              onKeyDown={event => {
-                const len = toolkitGroups.length;
-                const next =
-                  event.key === 'ArrowDown'
-                    ? (index + 1) % len
-                    : event.key === 'ArrowUp'
-                      ? (index + len - 1) % len
-                      : event.key === 'Home'
-                        ? 0
-                        : event.key === 'End'
-                          ? len - 1
-                          : undefined;
-                if (next !== undefined) {
-                  event.preventDefault();
-                  setActive(next);
-                  document.getElementById(`toolkit-tab-${next}`)?.focus();
-                }
-              }}
-            >
-              <div>
-                <span className="eyebrow" style={{ color: active === index ? 'var(--lime)' : 'var(--dim)' }}>
-                  {group.number} / {group.title}
-                </span>
-                <strong style={{ display: 'block', fontSize: 17, marginTop: 2 }}>
-                  {group.subtitle}
-                </strong>
-              </div>
-              <ArrowUpRight size={18} style={{ color: active === index ? 'var(--lime)' : 'var(--muted)' }} />
-            </button>
-          ))}
-        </div>
-
-        <div
-          id="toolkit-panel"
-          role="tabpanel"
-          tabIndex={0}
-          aria-labelledby={`toolkit-tab-${active}`}
-          className="toolkit-panel"
-        >
-          <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16 }}>
-              <ActiveIcon size={28} style={{ color: 'var(--lime)' }} />
-              <span className="eyebrow" style={{ color: 'var(--lime)' }}>
-                {current.number} · {current.title}
-              </span>
-            </div>
-            <h3 style={{ fontSize: 24, fontWeight: 800, marginBottom: 10 }}>
-              {current.subtitle}
-            </h3>
-            <p>{current.description}</p>
-
-            <div className="tech-chips" style={{ marginTop: 22 }}>
-              {current.skills.map(skill => (
-                <span key={skill} className="tech-chip" style={{ padding: '7px 12px' }}>
-                  {skill}
-                </span>
-              ))}
-            </div>
+        <div className="toolkit-layout">
+          <div
+            className="toolkit-tabs"
+            role="tablist"
+            aria-label="Engineering toolkit categories"
+            aria-orientation="vertical"
+          >
+            {toolkitGroups.map((group, index) => (
+              <button
+                key={group.id}
+                id={`toolkit-tab-${index}`}
+                role="tab"
+                aria-selected={active === index}
+                aria-controls="toolkit-panel"
+                tabIndex={active === index ? 0 : -1}
+                className={`toolkit-tab ${active === index ? 'is-active' : ''}`}
+                onClick={() => setActive(index)}
+                onKeyDown={event => {
+                  const len = toolkitGroups.length;
+                  const next =
+                    event.key === 'ArrowDown'
+                      ? (index + 1) % len
+                      : event.key === 'ArrowUp'
+                        ? (index + len - 1) % len
+                        : event.key === 'Home'
+                          ? 0
+                          : event.key === 'End'
+                            ? len - 1
+                            : undefined;
+                  if (next !== undefined) {
+                    event.preventDefault();
+                    setActive(next);
+                    document.getElementById(`toolkit-tab-${next}`)?.focus();
+                  }
+                }}
+              >
+                <div>
+                  <span className="eyebrow" style={{ color: active === index ? 'var(--indigo)' : 'var(--dim)' }}>
+                    {group.number} · {group.title}
+                  </span>
+                  <strong style={{ display: 'block', fontSize: 15.5, marginTop: 2 }}>
+                    {group.subtitle}
+                  </strong>
+                </div>
+                <ArrowUpRight size={16} style={{ color: active === index ? 'var(--white)' : 'var(--dim)' }} />
+              </button>
+            ))}
           </div>
 
-          <div style={{ paddingTop: 18, borderTop: '1px solid var(--line)' }}>
-            <span className="eyebrow" style={{ display: 'block', marginBottom: 10 }}>
-              RELATED CASE STUDIES
-            </span>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-              {related
-                .filter(p => (current.categories as readonly string[]).includes(p.category))
-                .map(project => (
-                  <Link
-                    key={project.slug}
-                    href={`/projects/${project.slug}`}
-                    className="btn-outline"
-                    style={{ padding: '8px 14px', fontSize: 12 }}
-                  >
-                    <span>{project.title.split('—')[0].trim()}</span>
-                    <ArrowUpRight size={14} />
-                  </Link>
+          <div
+            id="toolkit-panel"
+            role="tabpanel"
+            tabIndex={0}
+            aria-labelledby={`toolkit-tab-${active}`}
+            className="toolkit-panel"
+          >
+            <div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 14 }}>
+                <ActiveIcon size={22} style={{ color: 'var(--indigo)' }} />
+                <span className="eyebrow" style={{ color: 'var(--indigo)' }}>
+                  {current.number} · {current.title}
+                </span>
+              </div>
+              <h3 style={{ fontSize: 22, fontWeight: 700, marginBottom: 8 }}>
+                {current.subtitle}
+              </h3>
+              <p style={{ fontSize: 14 }}>{current.description}</p>
+
+              <div className="tech-chips" style={{ marginTop: 20 }}>
+                {current.skills.map(skill => (
+                  <span key={skill} className="tech-chip" style={{ padding: '6px 11px' }}>
+                    {skill}
+                  </span>
                 ))}
+              </div>
+            </div>
+
+            <div style={{ paddingTop: 16, borderTop: '1px solid var(--line)' }}>
+              <span className="eyebrow" style={{ display: 'block', marginBottom: 10 }}>
+                PROJECTS USING THIS STACK
+              </span>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+                {related
+                  .filter(p => (current.categories as readonly string[]).includes(p.category))
+                  .map(project => (
+                    <Link
+                      key={project.slug}
+                      href={`/projects/${project.slug}`}
+                      className="btn-secondary"
+                      style={{ padding: '7px 12px', fontSize: 12 }}
+                    >
+                      <span>{project.title}</span>
+                      <ArrowUpRight size={13} />
+                    </Link>
+                  ))}
+              </div>
             </div>
           </div>
         </div>

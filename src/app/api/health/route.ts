@@ -5,6 +5,10 @@ import { site } from '@/data/site';
 export const dynamic = 'force-dynamic';
 
 export async function GET() {
+  const liveDeployments = publishedProjects
+    .filter(p => Boolean(p.liveDemoUrl))
+    .map(p => ({ title: p.title, url: p.liveDemoUrl }));
+
   return NextResponse.json({
     status: 'ok',
     service: 'monish-portfolio-backend',
@@ -17,7 +21,8 @@ export async function GET() {
     },
     inventory: {
       publishedProjects: publishedProjects.length,
-      verifiedAutomatedTestsAcrossRepos: '356+ (SAMAY: 247, IntentLocked: 82, Clinic: 27)',
+      liveDeployments,
+      verifiedTestsAcrossRepos: 'SAMAY (202+45), IntentLocked (74+8), ClinicFlow (27)',
       endpoints: [
         'GET /api/health',
         'GET /api/projects',

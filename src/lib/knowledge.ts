@@ -1,6 +1,7 @@
 import {
   aiWorkflow,
   experience,
+  principles,
   professionalDevelopment,
   site,
   toolkitGroups,
@@ -34,6 +35,7 @@ const STOPWORDS = new Set([
   'the', 'is', 'at', 'which', 'on', 'a', 'an', 'and', 'or', 'for', 'to', 'of',
   'in', 'with', 'about', 'what', 'how', 'does', 'do', 'has', 'have', 'monish',
   'his', 'he', 'are', 'can', 'you', 'me', 'tell', 'show', 'any', 'use', 'used',
+  'live', 'links', 'link',
 ]);
 
 function tokenize(text: string): string[] {
@@ -45,60 +47,52 @@ function tokenize(text: string): string[] {
 }
 
 export function buildKnowledgeBase(): KnowledgeChunk[] {
-  const chunks: KnowledgeChunk[] = [
+  return [
     {
       sourceId: 'resume:profile',
       section: 'Profile & Education',
       title: 'Background, Education & Availability',
       passage: `${site.name} is a ${site.education.degree} undergraduate at ${site.education.institution} (${site.education.graduation}, CGPA ${site.education.cgpa}), based in ${site.location}. ${site.description} ${site.availability}.`,
-      keywords: ['education', 'college', 'smvit', 'visvesvaraya', 'cgpa', '2028', 'bengaluru', 'internship', 'availability', 'degree', 'undergraduate'],
+      keywords: ['education', 'college', 'smvit', 'visvesvaraya', 'cgpa', '2028', 'bengaluru', 'internship', 'availability', 'degree'],
       href: '/resume',
-    },
-    {
-      sourceId: 'resume:contact',
-      section: 'Contact & Profiles',
-      title: 'Direct Contact & Public Links',
-      passage: `Email: ${site.email}, Phone: ${site.phone}, GitHub: ${site.githubUrl} (18 public repositories), LinkedIn: ${site.linkedinUrl}.`,
-      keywords: ['email', 'phone', 'contact', 'github', 'linkedin', 'hire', 'reach'],
-      href: '/#contact',
     },
     {
       sourceId: 'resume:experience-tearlake',
       section: 'Experience',
       title: `${experience[0].role} at ${experience[0].organization} (${experience[0].period})`,
       passage: `${experience[0].summary} Product execution: ${experience[0].highlights[0].detail} Integration debugging: ${experience[0].highlights[1].detail}`,
-      keywords: ['experience', 'tearlake', 'work', 'job', 'developer', 'webhook', 'cors', 'fastapi', 'debugging', 'api'],
+      keywords: ['experience', 'tearlake', 'work', 'developer', 'webhook', 'cors', 'fastapi', 'debugging', 'api'],
       href: '/#experience',
     },
     {
-      sourceId: 'resume:ai-workflow',
-      section: 'Engineering Process',
-      title: 'How Monish Uses AI to Build',
-      passage: `Four-stage disciplined workflow: ${aiWorkflow.map(w => `${w.step} ${w.title} (${w.detail})`).join('; ')}. Principle: AI accelerates implementation; tests and explicit rules decide what ships.`,
-      keywords: ['ai', 'workflow', 'process', 'scope', 'generate', 'review', 'verify', 'tests', 'lint'],
+      sourceId: 'resume:principles',
+      section: 'Engineering Philosophy',
+      title: 'Principles & AI Workflow',
+      passage: `${principles.map(p => `${p.title}: ${p.detail}`).join(' ')} AI build loop: ${aiWorkflow.map(w => `${w.title} (${w.detail})`).join(' → ')}.`,
+      keywords: ['principles', 'ai', 'workflow', 'scope', 'generate', 'review', 'verify', 'tests', 'honest'],
       href: '/#experience',
     },
     {
       sourceId: 'resume:certs',
       section: 'Professional Development',
-      title: 'Active Coursework & Applied Skills',
+      title: 'Coursework In Progress',
       passage: professionalDevelopment.map(c => `${c.title} (${c.status}): ${c.subtitle}`).join('. '),
-      keywords: ['certifications', 'cs50', 'harvard', 'microsoft', 'azure', 'postgresql', 'kaggle', 'machine learning', 'course'],
+      keywords: ['certifications', 'cs50', 'harvard', 'microsoft', 'azure', 'postgresql', 'kaggle', 'machine learning'],
       href: '/#experience',
     },
     ...toolkitGroups.map(group => ({
       sourceId: `resume:toolkit-${group.id}`,
       section: 'Toolkit',
       title: `${group.title} — ${group.subtitle}`,
-      passage: `${group.description} Technologies: ${group.skills.join(', ')}.`,
-      keywords: [...group.skills.map(s => s.toLowerCase()), group.title.toLowerCase(), 'stack', 'skills', 'tech'],
+      passage: `${group.description} Tools: ${group.skills.join(', ')}.`,
+      keywords: [...group.skills.map(s => s.toLowerCase()), group.title.toLowerCase(), 'stack', 'skills'],
       href: '/#toolkit',
     })),
     ...publishedProjects.map(project => ({
       sourceId: `project:${project.id}`,
       section: `Project · ${project.category}`,
       title: project.title,
-      passage: `${project.shortDescription} ${project.problem ? `Problem: ${project.problem} ` : ''}${project.solution ? `Design: ${project.solution} ` : ''}${project.proofMetric ? `Proof: ${project.proofMetric}. ` : ''}Stack: ${project.technologies.join(', ')}.`,
+      passage: `${project.shortDescription} ${project.problem ? `Problem: ${project.problem} ` : ''}${project.solution ? `Design: ${project.solution} ` : ''}${project.proofMetric ? `Proof: ${project.proofMetric}. ` : ''}${project.liveDemoUrl ? `Demo: ${project.liveDemoUrl}. ` : ''}Stack: ${project.technologies.join(', ')}.`,
       keywords: [
         project.id,
         project.title.toLowerCase(),
@@ -109,15 +103,13 @@ export function buildKnowledgeBase(): KnowledgeChunk[] {
       href: `/projects/${project.slug}`,
     })),
   ];
-
-  return chunks;
 }
 
 const DEFAULT_SUGGESTIONS = [
   'Which projects have automated tests?',
+  'How does SonicBridge send data over sound?',
   'Tell me about SAMAY and Decimal math',
   'How does Screenwise prevent RAG hallucinations?',
-  'What did Monish build at Tearlake?',
 ];
 
 export function queryKnowledgeBase(question: string): GroundedAnswer {
@@ -127,7 +119,7 @@ export function queryKnowledgeBase(question: string): GroundedAnswer {
   if (tokens.length === 0) {
     return {
       answer:
-        'Please ask a specific question about Monish’s projects (SAMAY, Screenwise, Clinic Automation, IntentLocked, CivicPulse AI, HaqVani, StreamGuard), Tearlake experience, or tech stack.',
+        'Ask a specific question about SAMAY, ClinicFlow, CivicPulse AI, SonicBridge, Screenwise, IntentLocked, Tearlake experience, or Monish’s technical stack.',
       grounded: false,
       confidence: 'unverified',
       citations: [],
@@ -152,7 +144,7 @@ export function queryKnowledgeBase(question: string): GroundedAnswer {
   if (scored.length === 0 || scored[0].score < 3) {
     return {
       answer:
-        'No verified source passage in Monish’s resume or GitHub repositories directly supports an answer to that question. Try asking about FastAPI, RAG/Qdrant, automated tests, Tearlake, SAMAY, Screenwise, Clinic Automation, or IntentLocked.',
+        'No verified passage in Monish’s resume or GitHub repositories directly answers that query. Try asking about FastAPI, RAG/Qdrant, SonicBridge DSP, ClinicFlow, SAMAY, or automated testing.',
       grounded: false,
       confidence: 'unverified',
       citations: [],

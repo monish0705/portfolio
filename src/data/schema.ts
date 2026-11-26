@@ -9,14 +9,13 @@ const asset = z.object({
 const webUrl = z.url().refine(url => url.startsWith('https://'), 'Use a real HTTPS destination');
 
 export const projectCategoryEnum = z.enum([
-  'Backend & Optimization',
-  'AI applications',
-  'Automation',
-  'Marketing Automation',
-  'Full-stack',
+  'Agri-Tech',
+  'Live Product',
+  'Civic Tech',
+  'Systems',
+  'AI / RAG',
+  'Creative AI',
   'MLOps',
-  'Data systems',
-  'Experiments',
 ]);
 
 export const projectSchema = z.object({
@@ -28,7 +27,7 @@ export const projectSchema = z.object({
   fullDescription: z.string().min(1),
   category: projectCategoryEnum,
   technologies: z.array(z.string().min(1)),
-  status: z.enum(['concept', 'in development', 'completed', 'deployed']),
+  status: z.enum(['live', 'completed', 'in development']),
   featured: z.boolean(),
   published: z.boolean(),
   displayOrder: z.number().int().nonnegative(),
@@ -42,7 +41,7 @@ export const projectSchema = z.object({
   architecture: z
     .object({
       label: z.string(),
-      kind: z.enum(['workflow', 'retrieval', 'agents', 'campaign', 'streaming', 'optimization']),
+      kind: z.enum(['workflow', 'retrieval', 'campaign', 'streaming', 'optimization', 'systems']),
       nodes: z
         .array(
           z.object({

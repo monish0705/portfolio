@@ -1,10 +1,10 @@
 export const site = {
   name: 'Monish MR',
   handle: 'monish0705',
-  role: 'Software Developer | Backend Engineering, AI/ML & Generative AI',
-  headline: 'Engineering dependable backend & applied AI systems.',
+  role: 'Software Developer · Backend Engineering, AI/ML & Generative AI',
+  headline: 'Building software for the real world — one thoughtful product at a time.',
   description:
-    'Computer Science undergraduate (2028) building Python APIs, retrieval-based AI features, and full-stack products. Focused on structured inputs, source-grounded outputs, validation, persistence, and third-party integrations.',
+    'Computer Science undergraduate (2028) building Python APIs, retrieval-grounded AI features, and full-stack products. Focused on structured inputs, source-grounded outputs, validation, persistence, and third-party integrations.',
   location: 'Bengaluru, India',
   education: {
     degree: 'B.E. Computer Science & Engineering',
@@ -16,11 +16,54 @@ export const site = {
   phone: '+91 91106 75568',
   linkedinUrl: 'https://www.linkedin.com/in/monishraj-tearlake/',
   githubUrl: 'https://github.com/monish0705',
+  clinicflowUrl: 'https://clinicflow.sbs',
   resumeUrl: '/resume',
   websiteUrl: '',
   availability: 'Seeking Backend, Software Engineering & Applied-AI Internships',
   projectLinks: {} as Record<string, { githubUrl?: string; liveDemoUrl?: string }>,
 } as const;
+
+export const corePillars = [
+  {
+    title: 'Product Thinking',
+    detail: 'Start with a real problem, not a feature list.',
+  },
+  {
+    title: 'Engineering',
+    detail: 'Build reliable systems with clear, explainable behavior.',
+  },
+  {
+    title: 'User Experience',
+    detail: 'Make powerful tools feel approachable.',
+  },
+] as const;
+
+export const principles = [
+  {
+    title: 'Useful AI',
+    detail: 'AI should support a real task; important decisions should be understandable and appropriately constrained.',
+  },
+  {
+    title: 'Solid Foundations',
+    detail: 'APIs, data models, and integrations should behave reliably in production—not just look good in a demo.',
+  },
+  {
+    title: 'Thoughtful Interfaces',
+    detail: 'Good UX is part of the engineering, not a polish layer added at the end.',
+  },
+  {
+    title: 'Honest Project Claims',
+    detail: 'Clearly distinguish what runs and passes tests today from what is planned or experimental.',
+  },
+] as const;
+
+export const buildPipeline = [
+  'Real-world problem',
+  'Understand the workflow',
+  'Design the product',
+  'Build the system',
+  'Clear, useful & testable',
+] as const;
 
 export const experience = [
   {
@@ -30,7 +73,7 @@ export const experience = [
     location: 'Bengaluru',
     period: 'May 2025 – Present',
     summary:
-      'Building workflow-focused web applications and FastAPI services with strict API contracts, reliable persistence, and third-party messaging/CRM integrations.',
+      'Building workflow-focused web applications and FastAPI services with strict API contracts, reliable persistence, and third-party integrations.',
     highlights: [
       {
         title: 'Product execution',
@@ -71,54 +114,76 @@ export const aiWorkflow = [
 
 export const toolkitGroups = [
   {
-    id: 'build',
+    id: 'languages',
     number: '01',
-    title: 'Build',
-    subtitle: 'APIs, contracts & systems logic',
+    title: 'Languages',
+    subtitle: 'Typed application & systems foundations',
     description:
-      'Designing deterministic FastAPI services, webhook endpoints, relational schemas, and typed backend boundaries.',
-    skills: ['Python', 'JavaScript', 'TypeScript', 'SQL', 'C++', 'FastAPI', 'REST', 'Webhooks'],
-    categories: ['Backend & Optimization', 'Automation'],
+      'Writing maintainable backend services, frontend interfaces, relational queries, and algorithmic utilities.',
+    skills: ['Python', 'TypeScript', 'JavaScript', 'C++', 'SQL'],
+    categories: ['Agri-Tech', 'Systems'],
   },
   {
-    id: 'interfaces',
+    id: 'backend',
     number: '02',
-    title: 'Interfaces',
-    subtitle: 'Full-stack product surfaces',
+    title: 'Backend & APIs',
+    subtitle: 'Deterministic REST services & webhooks',
     description:
-      'Building responsive React and Next.js applications that expose backend state, citations, and approval gates clearly.',
-    skills: ['React', 'Next.js', 'Vite', 'HTML', 'CSS', 'Tailwind'],
-    categories: ['Full-stack', 'Marketing Automation'],
+      'Shaping clear API contracts, signed webhook endpoints, background workers, and real-time communication flows.',
+    skills: ['FastAPI', 'Node.js', 'Express', 'REST APIs', 'Webhooks', 'WebSockets'],
+    categories: ['Live Product', 'Systems', 'Civic Tech'],
   },
   {
-    id: 'applied-ai',
+    id: 'frontend',
     number: '03',
-    title: 'Applied AI',
-    subtitle: 'Source-grounded generation & retrieval',
+    title: 'Frontend',
+    subtitle: 'Responsive, accessible product surfaces',
     description:
-      'Grounding LLM outputs with vector retrieval, strict JSON schemas, and deterministic guardrails that reject unverified claims.',
-    skills: ['OpenAI APIs', 'OpenRouter APIs', 'Prompt Design', 'Structured Outputs', 'Embeddings', 'RAG', 'Qdrant'],
-    categories: ['AI applications'],
+      'Turning complex workflows, citations, maps, and approval gates into clean interactive web interfaces.',
+    skills: ['React', 'Next.js', 'Vite', 'Tailwind CSS', 'HTML', 'CSS'],
+    categories: ['Creative AI', 'Civic Tech', 'Agri-Tech'],
   },
   {
-    id: 'data-quality',
+    id: 'data-ai',
     number: '04',
-    title: 'Data & Quality',
-    subtitle: 'Persistence & automated verification',
+    title: 'Data & Applied AI',
+    subtitle: 'Retrieval, structured outputs & persistence',
     description:
-      'Enforcing reliability through PostgreSQL/SQLite persistence, automated pytest/Vitest suites, and browser workflow checks.',
-    skills: ['SQLite', 'PostgreSQL', 'Google Sheets', 'pytest', 'Ruff', 'Vitest', 'Browser Workflow Testing'],
-    categories: ['Data systems', 'MLOps'],
+      'Pairing vector retrieval and LLM APIs with PostgreSQL/SQLite persistence, schema validation, and deterministic rules.',
+    skills: [
+      'PostgreSQL',
+      'SQLite',
+      'Qdrant',
+      'OpenAI APIs',
+      'OpenRouter',
+      'RAG',
+      'Structured Outputs',
+      'scikit-learn',
+      'Google Sheets',
+    ],
+    categories: ['AI / RAG', 'MLOps'],
   },
   {
-    id: 'dev-tools',
+    id: 'quality-ops',
     number: '05',
-    title: 'Dev Tools',
-    subtitle: 'Runtime, scheduling & media tooling',
+    title: 'Quality & Tooling',
+    subtitle: 'Automated testing, containers & spatial/media tools',
     description:
-      'Operating Linux/Docker environments, APScheduler reminder workers, FFmpeg media rendering, and PostGIS spatial queries.',
-    skills: ['Git', 'GitHub', 'Docker basics', 'Linux', 'APScheduler', 'FFmpeg', 'PostGIS'],
-    categories: ['MLOps', 'Automation'],
+      'Validating behavior with automated test suites, linters, Docker environments, and specialized domain tooling.',
+    skills: [
+      'pytest',
+      'Vitest',
+      'Ruff',
+      'Browser Workflow Testing',
+      'Docker',
+      'Git',
+      'GitHub',
+      'Linux',
+      'APScheduler',
+      'FFmpeg',
+      'PostGIS',
+    ],
+    categories: ['Creative AI', 'MLOps', 'Civic Tech'],
   },
 ] as const;
 
@@ -127,19 +192,16 @@ export const professionalDevelopment = [
     title: 'Harvard CS50x',
     subtitle: 'Introduction to Computer Science',
     status: 'IN PROGRESS',
-    provider: 'HarvardX',
   },
   {
     title: 'Microsoft Applied Skills',
     subtitle: 'Build AI-powered Solutions with Azure Database for PostgreSQL',
     status: 'IN PROGRESS',
-    provider: 'Microsoft',
   },
   {
     title: 'Kaggle Learn',
     subtitle: 'Intermediate Machine Learning',
     status: 'IN PROGRESS',
-    provider: 'Kaggle',
   },
 ] as const;
 

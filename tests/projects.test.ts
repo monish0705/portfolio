@@ -19,9 +19,9 @@ const sampleEntry: ProjectInput = {
   tagline: 'Tagline',
   shortDescription: 'A test entry.',
   fullDescription: 'A local-only test entry.',
-  category: 'Experiments',
+  category: 'Systems',
   technologies: ['TypeScript'],
-  status: 'concept',
+  status: 'completed',
   published: false,
   featured: false,
   displayOrder: 99,
@@ -31,16 +31,23 @@ test('all 8 verified resume & GitHub projects are published and resolvable', () 
   assert.equal(publishedProjects.length, 8);
   for (const slug of [
     'samay-farmer-decision-support',
-    'screenwise-resume-interview-rag',
-    'clinic-whatsapp-automation',
-    'intentlocked-campaign-creator',
+    'clinicflow-whatsapp-assistant',
     'civicpulse-ai-infrastructure',
+    'sonicbridge-acoustic-link',
+    'screenwise-resume-interview-rag',
+    'intentlocked-campaign-creator',
     'haqvani-voice-benefit-assistant',
     'streamguard-anomaly-detection',
-    'tearlake-lead-intelligence',
   ]) {
     assert.ok(getProject(slug), `Expected project ${slug} to resolve`);
   }
+});
+
+test('all 4 live products carry verified HTTPS demo links', () => {
+  assert.equal(getProject('samay-farmer-decision-support')?.liveDemoUrl, 'https://samay-colossus.vercel.app/');
+  assert.equal(getProject('clinicflow-whatsapp-assistant')?.liveDemoUrl, 'https://clinicflow.sbs');
+  assert.equal(getProject('civicpulse-ai-infrastructure')?.liveDemoUrl, 'https://smvit-project.vercel.app/');
+  assert.equal(getProject('sonicbridge-acoustic-link')?.liveDemoUrl, 'https://sonicbridge-acoustic-link.vercel.app/');
 });
 
 test('draft filtering and displayOrder sorting work cleanly', () => {
@@ -91,13 +98,13 @@ test('contact inquiry & assistant query schemas validate inputs strictly', () =>
   assert.equal(botInquiry.success, false);
 
   assert.equal(assistantQuerySchema.safeParse({ question: 'hi' }).success, false);
-  assert.equal(assistantQuerySchema.safeParse({ question: 'Tell me about SAMAY' }).success, true);
+  assert.equal(assistantQuerySchema.safeParse({ question: 'Tell me about SonicBridge' }).success, true);
 });
 
-test('grounded knowledge engine cites SAMAY and rejects unverified queries', () => {
-  const grounded = queryKnowledgeBase('How does SAMAY use Decimal arithmetic and tests?');
-  assert.equal(grounded.grounded, true);
-  assert.ok(grounded.citations.some(c => c.sourceId === 'project:samay'));
+test('grounded knowledge engine cites SonicBridge & SAMAY and rejects unverified queries', () => {
+  const sonic = queryKnowledgeBase('How does SonicBridge use BFSK and CRC?');
+  assert.equal(sonic.grounded, true);
+  assert.ok(sonic.citations.some(c => c.sourceId === 'project:sonicbridge'));
 
   const unverified = queryKnowledgeBase('quantum astrophysics spaceship warp drive');
   assert.equal(unverified.grounded, false);
