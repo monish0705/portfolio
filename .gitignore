@@ -6,4 +6,5 @@ out/
 !.env.example
 *.zip
 qa/
+.data/
 .openai/local/

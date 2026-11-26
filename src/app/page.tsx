@@ -1,11 +1,30 @@
 import { Hero } from '@/components/Hero';
-import { Introduction, AboutSection, VentureSection, ExperimentsSection } from '@/components/EditorialSections';
 import { ProjectGallery } from '@/components/ProjectGallery';
+import { ExperienceSection } from '@/components/ExperienceSection';
 import { CapabilitiesSection } from '@/components/CapabilitiesSection';
+import { BackendLabSection } from '@/components/BackendLabSection';
 import { ContactSection } from '@/components/ContactSection';
 import { publishedProjects } from '@/data/projects';
-import { Experience } from '@/components/Experience';
+import { githubFallbackSnapshot } from '@/data/github-fallback';
 
 export default function HomePage() {
-  return <><Experience/><main id="main-content" className="immersive-main"><Hero/><Introduction/><ProjectGallery projects={publishedProjects}/><CapabilitiesSection related={publishedProjects.map(({ title, slug, category }) => ({ title, slug, category }))}/><AboutSection/><VentureSection/><ExperimentsSection projects={publishedProjects}/><ContactSection/></main></>;
+  return (
+    <main id="main-content">
+      <Hero />
+      <ProjectGallery
+        initialProjects={publishedProjects}
+        initialGithub={githubFallbackSnapshot}
+      />
+      <ExperienceSection />
+      <CapabilitiesSection
+        related={publishedProjects.map(({ title, slug, category }) => ({
+          title,
+          slug,
+          category,
+        }))}
+      />
+      <BackendLabSection />
+      <ContactSection />
+    </main>
+  );
 }

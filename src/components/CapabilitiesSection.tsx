@@ -1,23 +1,142 @@
 'use client';
+
 import { useState } from 'react';
 import Link from 'next/link';
-import { ArrowUpRight, Cpu, Layers3, Network, Workflow } from 'lucide-react';
+import { ArrowUpRight, Cpu, Database, Layers3, Network, Wrench } from 'lucide-react';
+import { toolkitGroups } from '@/data/site';
 
-const capabilities = [
-  { title: 'AI & intelligent applications', icon: Cpu, number: '01', description: 'Connecting models, information, and interfaces to solve useful problems. My interests span machine learning, retrieval-augmented generation, and coordinated AI workflows.', skills: ['Python', 'scikit-learn', 'TensorFlow', 'NumPy', 'pandas', 'Matplotlib', 'LLM applications', 'RAG', 'FAISS', 'Vector databases', 'AI agents'], categories: ['AI applications', 'Marketing Automation'] },
-  { title: 'Backend & API engineering', icon: Network, number: '02', description: 'Thinking in data models, clear interfaces, and dependable application logic. The systems behind the screen matter as much as the screen itself.', skills: ['Python', 'C++', 'FastAPI', 'Node.js', 'SQL', 'PostgreSQL', 'Apache Kafka', 'MLflow'], categories: ['Data systems', 'MLOps'] },
-  { title: 'Full-stack product development', icon: Layers3, number: '03', description: 'Bringing a product idea from its underlying logic into a clear, responsive interface. A focus on thoughtful interactions and useful end-to-end experiences.', skills: ['JavaScript', 'TypeScript', 'HTML', 'CSS', 'React', 'Next.js', 'Tailwind CSS', 'Vercel', 'Netlify'], categories: ['Full-stack', 'Experiments'] },
-  { title: 'Workflow & business automation', icon: Workflow, number: '04', description: 'Understanding the operational problem before choosing the integration. Exploring how messaging, APIs, and scheduling can reduce repetitive coordination.', skills: ['WhatsApp Business integrations', 'APIs', 'Appointment workflows', 'Notifications', 'Google Sheets'], categories: ['Automation'] },
-];
-export function CapabilitiesSection({ related }: { related: { title: string; slug: string; category: string }[] }) {
+const ICONS = [Network, Layers3, Cpu, Database, Wrench];
+
+export function CapabilitiesSection({
+  related,
+}: {
+  related: { title: string; slug: string; category: string }[];
+}) {
   const [active, setActive] = useState(0);
-  const capability = capabilities[active];
-  return <section id="capabilities" className="section capabilities-section" aria-labelledby="capabilities-title">
-    <div className="section-heading"><span className="eyebrow">02 / CONNECTED CAPABILITIES</span><span className="eyebrow">A TOOLKIT, NOT A SCORECARD</span></div>
-    <h2 id="capabilities-title">Different disciplines.<br/><em>One connected approach.</em></h2>
-    <div className="capabilities-layout"><div className="capability-list" role="tablist" aria-label="Areas of work" aria-orientation="vertical">{capabilities.map((item, index) => <button key={item.number} id={`capability-tab-${index}`} role="tab" aria-selected={active === index} aria-controls="capability-panel" tabIndex={active === index ? 0 : -1} onKeyDown={event => { const target = event.key === 'ArrowDown' ? (index + 1) % 4 : event.key === 'ArrowUp' ? (index + 3) % 4 : event.key === 'Home' ? 0 : event.key === 'End' ? 3 : undefined; if (target !== undefined) { event.preventDefault(); setActive(target); document.getElementById(`capability-tab-${target}`)?.focus(); } }} onClick={() => setActive(index)}><span className="eyebrow">{item.number}</span><span>{item.title}</span><ArrowUpRight size={20}/></button>)}</div>
-      <div id="capability-panel" role="tabpanel" tabIndex={0} aria-labelledby={`capability-tab-${active}`} className="capability-panel"><capability.icon size={35} strokeWidth={1}/><p>{capability.description}</p><div className="skill-tags">{capability.skills.map(skill => <span key={skill}>{skill}</span>)}</div><span className="capability-note">Technologies and areas of practice. No proficiency ratings.</span>{related.filter(p => capability.categories.includes(p.category)).map(p => <Link key={p.slug} className="small-link" href={`/projects/${p.slug}/`}>{p.title}<ArrowUpRight size={14}/></Link>)}</div>
-    </div>
-    <noscript><div className="no-script-skills">{capabilities.map(item => <p key={item.title}><strong>{item.title}:</strong> {item.skills.join(', ')}</p>)}</div></noscript>
-  </section>;
+  const current = toolkitGroups[active];
+  const ActiveIcon = ICONS[active] ?? Network;
+
+  return (
+    <section id="toolkit" className="page-section" aria-labelledby="toolkit-title">
+      <div className="section-header">
+        <span className="ghost-watermark" aria-hidden="true">
+          TOOLKIT
+        </span>
+        <div className="section-heading-row">
+          <div>
+            <div className="accent-rule-title">
+              <span className="accent-bar" />
+              <span className="eyebrow">03 / TECHNICAL STACK</span>
+            </div>
+            <h2 id="toolkit-title">
+              Full-Stack &amp; Applied AI <em>Toolkit.</em>
+            </h2>
+          </div>
+          <p className="section-lead">
+            Exact languages, frameworks, data stores, and verification tools used across shipped repositories.
+          </p>
+        </div>
+      </div>
+
+      <div className="toolkit-layout">
+        <div
+          className="toolkit-tabs"
+          role="tablist"
+          aria-label="Engineering toolkit categories"
+          aria-orientation="vertical"
+        >
+          {toolkitGroups.map((group, index) => (
+            <button
+              key={group.id}
+              id={`toolkit-tab-${index}`}
+              role="tab"
+              aria-selected={active === index}
+              aria-controls="toolkit-panel"
+              tabIndex={active === index ? 0 : -1}
+              className={`toolkit-tab ${active === index ? 'is-active' : ''}`}
+              onClick={() => setActive(index)}
+              onKeyDown={event => {
+                const len = toolkitGroups.length;
+                const next =
+                  event.key === 'ArrowDown'
+                    ? (index + 1) % len
+                    : event.key === 'ArrowUp'
+                      ? (index + len - 1) % len
+                      : event.key === 'Home'
+                        ? 0
+                        : event.key === 'End'
+                          ? len - 1
+                          : undefined;
+                if (next !== undefined) {
+                  event.preventDefault();
+                  setActive(next);
+                  document.getElementById(`toolkit-tab-${next}`)?.focus();
+                }
+              }}
+            >
+              <div>
+                <span className="eyebrow" style={{ color: active === index ? 'var(--lime)' : 'var(--dim)' }}>
+                  {group.number} / {group.title}
+                </span>
+                <strong style={{ display: 'block', fontSize: 17, marginTop: 2 }}>
+                  {group.subtitle}
+                </strong>
+              </div>
+              <ArrowUpRight size={18} style={{ color: active === index ? 'var(--lime)' : 'var(--muted)' }} />
+            </button>
+          ))}
+        </div>
+
+        <div
+          id="toolkit-panel"
+          role="tabpanel"
+          tabIndex={0}
+          aria-labelledby={`toolkit-tab-${active}`}
+          className="toolkit-panel"
+        >
+          <div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16 }}>
+              <ActiveIcon size={28} style={{ color: 'var(--lime)' }} />
+              <span className="eyebrow" style={{ color: 'var(--lime)' }}>
+                {current.number} · {current.title}
+              </span>
+            </div>
+            <h3 style={{ fontSize: 24, fontWeight: 800, marginBottom: 10 }}>
+              {current.subtitle}
+            </h3>
+            <p>{current.description}</p>
+
+            <div className="tech-chips" style={{ marginTop: 22 }}>
+              {current.skills.map(skill => (
+                <span key={skill} className="tech-chip" style={{ padding: '7px 12px' }}>
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div style={{ paddingTop: 18, borderTop: '1px solid var(--line)' }}>
+            <span className="eyebrow" style={{ display: 'block', marginBottom: 10 }}>
+              RELATED CASE STUDIES
+            </span>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+              {related
+                .filter(p => (current.categories as readonly string[]).includes(p.category))
+                .map(project => (
+                  <Link
+                    key={project.slug}
+                    href={`/projects/${project.slug}`}
+                    className="btn-outline"
+                    style={{ padding: '8px 14px', fontSize: 12 }}
+                  >
+                    <span>{project.title.split('—')[0].trim()}</span>
+                    <ArrowUpRight size={14} />
+                  </Link>
+                ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }

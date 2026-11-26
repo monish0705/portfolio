@@ -5,11 +5,10 @@
   "scripts": {
     "dev": "next dev --hostname 127.0.0.1",
     "build": "next build",
-    "start": "node scripts/serve.mjs",
+    "start": "next start --hostname 127.0.0.1 --port 3001",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
-    "test": "tsx --test tests/*.test.ts",
-    "test:publish": "node scripts/verify-publishing.mjs"
+    "test": "tsx --test tests/*.test.ts"
   },
   "dependencies": {
     "next": "^16.0.0",
